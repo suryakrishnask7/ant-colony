@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-green: #39ff14;
+  --color-neon-pink: #ff006e;
+  --color-neon-purple: #b026ff;
+  --color-neon-orange: #ff6b00;
+  --color-neon-yellow: #ffe600;
+  --color-dark-900: #0a0e17;
+  --color-dark-800: #0f1420;
+  --color-dark-700: #151c2c;
+  --color-dark-600: #1c2438;
+  --color-dark-500: #242e44;
+  --color-surface: rgba(15, 20, 32, 0.8);
+  --color-glass: rgba(0, 240, 255, 0.05);
+  --color-glass-border: rgba(0, 240, 255, 0.15);
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-dark-900);
+  color: #e2e8f0;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-cyan);
+  border-radius: 3px;
+}
+
+/* Glass card */
+.glass-card {
+  background: linear-gradient(135deg, rgba(15, 20, 32, 0.9), rgba(28, 36, 56, 0.6));
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+/* Neon glow effects */
+.neon-text {
+  text-shadow: 0 0 10px var(--color-neon-cyan), 0 0 20px var(--color-neon-cyan), 0 0 40px var(--color-neon-cyan);
+}
+
+.neon-border {
+  box-shadow: 0 0 10px var(--color-neon-cyan), inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+/* Animated gradient background */
+.gradient-bg {
+  background: linear-gradient(-45deg, #0a0e17, #0f1420, #151c2c, #0a1628);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Traffic light glow */
+.light-red { background: #ff3333; box-shadow: 0 0 15px #ff3333, 0 0 30px rgba(255, 51, 51, 0.5); }
+.light-yellow { background: #ffcc00; box-shadow: 0 0 15px #ffcc00, 0 0 30px rgba(255, 204, 0, 0.5); }
+.light-green { background: #33ff33; box-shadow: 0 0 15px #33ff33, 0 0 30px rgba(51, 255, 51, 0.5); }
+.light-off { background: #333; box-shadow: none; }
+
+/* Pulse animation */
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Road styles */
+.road {
+  background: linear-gradient(90deg, #1a1a2e, #2a2a3e, #1a1a2e);
+}
+
+.road-marking {
+  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+/* Stat card gradient borders */
+.stat-gradient-cyan {
+  border-image: linear-gradient(135deg, var(--color-neon-cyan), transparent) 1;
+}
+
+/* Recharts custom styling */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 240, 255, 0.08);
+}
+
+/* Traffic particle */
+@keyframes moveParticle {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+.traffic-particle {
+  animation: moveParticle linear infinite;
+}
+
+/* Ant trail */
+@keyframes antTrail {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.ant-trail {
+  stroke-dasharray: 8, 4;
+  animation: antTrail 3s linear infinite;
+}
+
+/* Emergency flash */
+@keyframes emergencyFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.emergency-flash {
+  animation: emergencyFlash 0.5s ease-in-out infinite;
+}
